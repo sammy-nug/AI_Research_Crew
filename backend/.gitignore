@@ -1,0 +1,13 @@
+# Python Virtual Environment & Bytecode
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment Configuration Files
+.env
+.env.local
+
+# Logs and Rejection Artifacts
+logs/rejections/*.json
+!logs/rejections/.gitkeep
