@@ -8,22 +8,26 @@ export function TelemetrySidebar({
   iteration,
   maxIterations,
   telemetry,
-  logs,
-  _rejections
+  logs = [],
+  _rejections,
+  isDemoMode = false
 }) {
   const getAgentBadge = (agentName) => {
     const isActive = currentAgent === agentName;
-    
+
     let icon = null;
     let accentColor = "text-neutral-400";
+
     if (agentName === 'Researcher') {
       icon = <Search className="w-3.5 h-3.5 text-teal-400" />;
       accentColor = "text-teal-400";
     }
+
     if (agentName === 'Writer') {
       icon = <Edit3 className="w-3.5 h-3.5 text-indigo-400" />;
       accentColor = "text-indigo-400";
     }
+
     if (agentName === 'Reviewer') {
       icon = <ShieldAlert className="w-3.5 h-3.5 text-emerald-400" />;
       accentColor = "text-emerald-400";
@@ -41,12 +45,15 @@ export function TelemetrySidebar({
         stateLabel = "Rejected";
       } else if (agentStatus === 'passed' || agentStatus === 'completed') {
         statusStyle = "bg-emerald-950/40 border-emerald-500/80 text-emerald-200";
-        stateLabel = "Verified";
+        stateLabel = agentStatus === 'passed' ? "Passed" : "Completed";
       }
     } else {
       if (
-        (agentName === 'Researcher' && (currentAgent === 'Writer' || currentAgent === 'Reviewer')) ||
-        (agentName === 'Writer' && currentAgent === 'Reviewer' && agentStatus === 'passed')
+        (agentName === 'Researcher' &&
+          (currentAgent === 'Writer' || currentAgent === 'Reviewer')) ||
+        (agentName === 'Writer' &&
+          currentAgent === 'Reviewer' &&
+          agentStatus === 'passed')
       ) {
         statusStyle = "bg-neutral-900 border-neutral-700/80 text-neutral-300";
         stateLabel = "Completed";
@@ -60,23 +67,34 @@ export function TelemetrySidebar({
             {icon}
             <span className={accentColor}>{agentName}</span>
           </div>
+
           <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase font-semibold border ${
-            stateLabel === 'Rejected' ? 'bg-red-500/20 text-red-300 border-red-500/40' :
-            stateLabel === 'Verified' || stateLabel === 'Completed' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' :
-            stateLabel === 'In Progress' ? 'bg-white text-black font-bold animate-pulse' :
-            'bg-neutral-800 text-neutral-500 border-neutral-700'
+            stateLabel === 'Rejected'
+              ? 'bg-red-500/20 text-red-300 border-red-500/40'
+              : stateLabel === 'Passed' || stateLabel === 'Completed'
+              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+              : stateLabel === 'In Progress'
+              ? 'bg-white text-black font-bold animate-pulse'
+              : 'bg-neutral-800 text-neutral-500 border-neutral-700'
           }`}>
             {stateLabel}
           </span>
         </div>
+
         <p className="text-[11px] text-neutral-400 font-sans leading-relaxed">
-          {agentName === 'Researcher' && 'Primary evidence retrieval, metric extraction & uncertainty tagging.'}
-          {agentName === 'Writer' && 'Synthesis across 6 mandatory sections & structured competitor tables.'}
-          {agentName === 'Reviewer' && 'Deterministic audit gate verifying claim citations & line-item provenance.'}
+          {agentName === 'Researcher' &&
+            'LLM-generated research notes, information extraction & uncertainty tagging.'}
+          {agentName === 'Writer' &&
+            'Structured synthesis across the six mandatory briefing sections.'}
+          {agentName === 'Reviewer' &&
+            'Rule-based checks for document structure, reference presence & audit criteria.'}
         </p>
       </div>
     );
   };
+
+  const elapsedSeconds = telemetry?.elapsed_seconds ?? 0;
+  const estimatedTokens = telemetry?.estimated_tokens ?? 0;
 
   return (
     <div className="space-y-4">
@@ -87,6 +105,7 @@ export function TelemetrySidebar({
             <Activity className="w-3.5 h-3.5 text-emerald-400" />
             3-Agent Blueprint State
           </h3>
+
           <span className="text-[10px] font-mono font-medium text-neutral-400 bg-neutral-900 px-2 py-0.5 rounded border border-neutral-800">
             Iter {iteration} / {maxIterations}
           </span>
@@ -101,46 +120,51 @@ export function TelemetrySidebar({
 
       {/* Execution Telemetry Counters */}
       <div className="bg-neutral-950 border border-neutral-800 rounded-lg p-4">
-        <h3 className="text-xs font-sans font-semibold uppercase tracking-wider text-neutral-300 mb-2.5 flex items-center justify-between">
-          <span className="flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-neutral-400" />
-            Execution Telemetry
-          </span>
-          <span className="text-[10px] font-mono font-medium text-emerald-400">OpenRouter Free</span>
+        <h3 className="text-xs font-sans font-semibold uppercase tracking-wider text-neutral-300 mb-2.5 flex items-center">
+          <Clock className="w-3.5 h-3.5 text-neutral-400 mr-1.5" />
+          Execution Telemetry
         </h3>
 
-        <div className="grid grid-cols-3 gap-2 text-center font-mono text-xs">
+        <div className="grid grid-cols-2 gap-2 text-center font-mono text-xs">
           <div className="bg-neutral-900 p-2.5 rounded border border-neutral-800">
-            <div className="text-[10px] text-neutral-500 uppercase font-medium">Elapsed</div>
+            <div className="text-[10px] text-neutral-500 uppercase font-medium">
+              Elapsed
+            </div>
             <div className="text-sm font-bold text-white mt-0.5">
-              {telemetry.elapsed_seconds}s
+              {elapsedSeconds}s
             </div>
           </div>
+
           <div className="bg-neutral-900 p-2.5 rounded border border-neutral-800">
-            <div className="text-[10px] text-neutral-500 uppercase font-medium">Tokens</div>
-            <div className="text-sm font-bold text-white mt-0.5">
-              {telemetry.estimated_tokens.toLocaleString()}
+            <div className="text-[10px] text-neutral-500 uppercase font-medium">
+              Estimated Tokens
             </div>
-          </div>
-          <div className="bg-neutral-900 p-2.5 rounded border border-neutral-800">
-            <div className="text-[10px] text-emerald-400 uppercase font-semibold">Cost</div>
-            <div className="text-sm font-bold text-emerald-400 mt-0.5">
-              ${(telemetry.estimated_cost_usd || 0).toFixed(2)}
+            <div className="text-sm font-bold text-white mt-0.5">
+              {estimatedTokens.toLocaleString()}
             </div>
           </div>
         </div>
+
+        <p className="text-[10px] text-neutral-500 mt-2 leading-relaxed">
+          Token count is an estimate based on text length, not provider-reported usage.
+        </p>
       </div>
 
-      {/* Professional Real-Time Event Stream */}
+      {/* Execution Event Stream */}
       <div className="bg-neutral-950 border border-neutral-800 rounded-lg p-4 font-mono text-xs">
         <h3 className="text-xs font-sans font-semibold uppercase tracking-wider text-neutral-300 mb-2.5 flex items-center justify-between">
           <span className="flex items-center gap-1.5">
             <FileCode className="w-3.5 h-3.5 text-neutral-400" />
-            Live Event Stream
+            Execution Event Log
           </span>
-          <span className="text-[10px] text-emerald-400 flex items-center gap-1 font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Real-time
+
+          <span className={`text-[10px] flex items-center gap-1 font-semibold ${
+            isDemoMode ? 'text-amber-400' : 'text-emerald-400'
+          }`}>
+            <span className={`w-1.5 h-1.5 rounded-full ${
+              isDemoMode ? 'bg-amber-400' : 'bg-emerald-400'
+            }`} />
+            {isDemoMode ? 'Simulated' : 'Backend Events'}
           </span>
         </h3>
 
@@ -180,12 +204,15 @@ export function TelemetrySidebar({
                           : 'text-neutral-400'
                       }`}
                     >
-                      {log.agent.toUpperCase()}
+                      {(log.agent || 'System').toUpperCase()}
                     </span>
+
                     <span className="text-neutral-500">
-                      {log.timestamp} {log.iteration ? `(Iter ${log.iteration})` : ''}
+                      {log.timestamp || ''}
+                      {log.iteration ? ` (Iter ${log.iteration})` : ''}
                     </span>
                   </div>
+
                   <div className="text-neutral-200 font-mono text-xs font-normal leading-relaxed">
                     {log.message}
                   </div>

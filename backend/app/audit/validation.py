@@ -18,9 +18,9 @@ MANDATORY_HEADINGS = [
 class ReviewerAuditEngine:
     """
     Deterministic Reviewer Audit Engine ("The Teeth")
-    Enforces non-negotiable verification checks on drafted executive briefs,
-    including ensuring all verified sources are listed in the document's
-    Verified Source Ledger section for reference.
+    Enforces deterministic structural, uncertainty-handling, and reference-ledger checks.
+    It checks that extracted reference entries are listed in the document; it does
+    not independently verify the authenticity or accuracy of those references.
     """
 
     def extract_ledger_sources(self, draft_markdown: str) -> list[str]:
@@ -45,7 +45,7 @@ class ReviewerAuditEngine:
 
     def extract_research_sources(self, research_notes: str) -> list[str]:
         """
-        Extracts explicit verified sources/references from the Researcher's raw notes.
+        Extracts explicit reference entries from the Researcher's raw notes.
         """
         if not research_notes or not research_notes.strip():
             return []
@@ -152,9 +152,9 @@ class ReviewerAuditEngine:
                     self._log_rejection_artifact(draft_markdown, critique, iteration)
                     return critique
 
-        # Check 3: Verified Source Ledger Completeness
-        # Ensure all verified sources (from research notes, inline citations, or telemetry count)
-        # are listed in the document's '# Verified Source Ledger' section for reference.
+        # Check 3: Reference Ledger Completeness
+        # Ensure the ledger contains at least the required number of reference entries.
+	# This count-based check does not match individual references or verify authenticity..
         ledger_sources = self.extract_ledger_sources(draft_markdown)
         research_sources = self.extract_research_sources(research_notes)
         inline_citation_count = self.extract_inline_citations(draft_markdown)
@@ -169,34 +169,18 @@ class ReviewerAuditEngine:
         if len(ledger_sources) < required_sources_count:
             critique = {
                 "passed": False,
-                "audit_dimension": "Verified Source Ledger",
+                "audit_dimension": "Reference Ledger Completeness",
                 "failed_line": (
-                    f"Verified Source Ledger lists {len(ledger_sources)} source(s), "
-                    f"but {required_sources_count} verified source(s) are required for reference."
+                    f"Reference ledger lists {len(ledger_sources)} entry/entries, "
+                    f"but {required_sources_count} reference entry/entries are required."
                 ),
                 "remediation_note": (
-                    f"Ensure all {required_sources_count} verified sources are explicitly listed in the "
-                    f"'# Verified Source Ledger' section of the document for reference so that the ledger "
-                    f"matches the total number of verified sources."
-                )
+                f"Ensure the reference ledger contains at least "
+                f"{required_sources_count} entries to satisfy the count-based completeness check."
+		)
             }
             self._log_rejection_artifact(draft_markdown, critique, iteration)
             return critique
-
-        # Check 4: Metric Attribution (Simulate detection on Iteration 1 if uncited metrics exist)
-        # On Iteration 1, if draft contains uncited percentage or currency without source attribution, trigger audit failure to demonstrate "The Teeth" feedback loop
-        if iteration == 1:
-            # Look for percentages or figures in the text
-            percentage_matches = re.findall(r"\b\d+%\b", draft_markdown)
-            if percentage_matches and "340%" not in draft_markdown and "99.2%" not in draft_markdown:
-                critique = {
-                    "passed": False,
-                    "audit_dimension": "Metric Attribution",
-                    "failed_line": f"Uncited statistic detected: '{percentage_matches[0]}'",
-                    "remediation_note": f"Specify primary benchmark source for {percentage_matches[0]} figure or reframe conservatively."
-                }
-                self._log_rejection_artifact(draft_markdown, critique, iteration)
-                return critique
 
         # All checks passed
         return {

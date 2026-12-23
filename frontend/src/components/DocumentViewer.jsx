@@ -13,12 +13,12 @@ export function DocumentViewer({ markdownContent, topic, rejections, isStreaming
         <div className="flex items-center gap-2">
           <FileText className="w-4 h-4 text-neutral-400" />
           <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-white">
-            Verified Executive Briefing Document
+            Research Briefing Document
           </h2>
           {markdownContent && agentStatus === 'passed' && (
             <span className="px-2 py-0.5 text-[10px] font-mono rounded bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center gap-1">
               <ShieldCheck className="w-3 h-3 text-emerald-400" />
-              Audited & Approved
+              Rule-Based Audit Passed
             </span>
           )}
         </div>
@@ -46,7 +46,7 @@ export function DocumentViewer({ markdownContent, topic, rejections, isStreaming
               Research Crew Assembling Briefing...
             </div>
             <p className="text-xs text-neutral-400 max-w-md">
-              The Researcher is gathering source data and extracting quantitative metrics. Draft synthesis and Reviewer audit will follow.
+              The Researcher is preparing research notes. Draft synthesis and rule-based Reviewer checks will follow.
             </p>
           </div>
         )}

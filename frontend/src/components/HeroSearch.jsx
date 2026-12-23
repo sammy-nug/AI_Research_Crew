@@ -34,7 +34,7 @@ export function HeroSearch({ onStartResearch, onRunDemo, isStreaming, error }) {
         The Research Crew
       </h1>
       <p className="text-base sm:text-lg md:text-2xl text-neutral-400 font-sans tracking-wide max-w-2xl mb-6 sm:mb-10 leading-relaxed font-light px-2">
-        &ldquo;Autonomous research. Verified intelligence.&rdquo;
+        &ldquo;Multi-agent research synthesis. Structured review.&rdquo;
       </p>
 
       {/* Prominent Research Input Box */}
@@ -57,7 +57,7 @@ export function HeroSearch({ onStartResearch, onRunDemo, isStreaming, error }) {
               type="submit"
               disabled={!input.trim() || isStreaming}
               className="flex-1 md:flex-initial px-5 sm:px-6 py-3 sm:py-3.5 rounded-lg bg-white text-black hover:bg-neutral-200 font-sans text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg disabled:opacity-40"
-              title="Execute live research pipeline"
+              title="Start the backend research workflow"
             >
               Start Research
               <ArrowRight className="w-4 h-4" />

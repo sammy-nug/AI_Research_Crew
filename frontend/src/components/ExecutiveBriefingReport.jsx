@@ -18,7 +18,8 @@ export function ExecutiveBriefingReport({
   topic,
   agentStatus,
   isTelemetryOpen = false,
-  onToggleTelemetry
+  onToggleTelemetry,
+  isDemoMode = false
 }) {
   const [viewMode, setViewMode] = useState('executive'); // 'executive' | 'raw'
 
@@ -147,14 +148,14 @@ export function ExecutiveBriefingReport({
               className="w-4 h-4 object-contain shrink-0"
             />
             <h2 className="text-[10px] sm:text-xs font-sans font-semibold uppercase tracking-wider text-white truncate">
-              Verified Executive Briefing Document
+              Research Briefing Document
             </h2>
           </div>
 
           {agentStatus === 'passed' && (
             <span className="px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-semibold rounded bg-emerald-950 text-emerald-300 border border-emerald-700/80 flex items-center gap-1 shrink-0">
               <ShieldCheck className="w-3 h-3 text-emerald-400 shrink-0" />
-              <span>Audited & Approved</span>
+              <span>Rule-Based Audit Passed</span>
             </span>
           )}
         </div>
@@ -193,9 +194,21 @@ export function ExecutiveBriefingReport({
             markdownContent={markdownContent}
             topic={topic}
             agentStatus={agentStatus}
+            isDemoMode={isDemoMode}
           />
         </div>
       </div>
+
+      {isDemoMode && (
+        <div className="px-4 sm:px-6 py-3 bg-amber-950/30 border-b border-amber-900/60">
+          <p className="text-xs text-amber-200 leading-relaxed">
+            <strong className="font-semibold">Demonstration content:</strong>{" "}
+            This report uses illustrative sample data. Figures, findings and references
+            in this demonstration should not be treated as independently researched
+            or verified information.
+          </p>
+        </div>
+      )}
 
       {/* Document Body View */}
       <div className="p-4 sm:p-6 md:p-8 overflow-y-auto max-h-[850px] scrollbar-thin text-neutral-200">
@@ -242,7 +255,7 @@ export function ExecutiveBriefingReport({
                             <Sparkles className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                             <div>
                               <span className="font-mono text-xs font-bold text-emerald-400 uppercase tracking-wider block mb-1">
-                                [{b.tag}] Audit Provenance Protocol
+                                [{b.tag}] Review Process
                               </span>
                               <span>{renderInlineStyled(b.text)}</span>
                             </div>
@@ -448,7 +461,7 @@ export function ExecutiveBriefingReport({
                                 {mitigation && (
                                   <div className="w-full md:w-80 bg-neutral-950 p-3 rounded border border-neutral-800 shrink-0 text-xs font-sans">
                                     <span className="text-[10px] font-mono text-emerald-400 font-semibold uppercase tracking-wider block mb-1">
-                                      Verified Mitigation Protocol:
+                                      Suggested Mitigation:
                                     </span>
                                     <span className="text-neutral-300 font-sans font-normal leading-relaxed">
                                       {renderInlineStyled(mitigation)}
@@ -530,7 +543,7 @@ export function ExecutiveBriefingReport({
                 );
               }
 
-              // 6. VERIFIED SOURCE LEDGER
+              // 6. SOURCE LEDGER
               if (headingLower.includes('source ledger') || headingLower.includes('source')) {
                 return (
                   <section key={sIdx} className="space-y-4">
@@ -565,7 +578,7 @@ export function ExecutiveBriefingReport({
                                   </span>
                                 </div>
                                 <span className="text-[10px] font-mono font-medium text-neutral-500 uppercase shrink-0 self-end sm:self-auto">
-                                  Verified
+                                  Listed reference
                                 </span>
                               </div>
                             );

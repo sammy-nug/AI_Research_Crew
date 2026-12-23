@@ -14,8 +14,7 @@ export function useBriefingStream() {
   const [maxIterations, setMaxIterations] = useState(2);
   const [telemetry, setTelemetry] = useState({
     elapsed_seconds: 0,
-    estimated_tokens: 0,
-    estimated_cost_usd: 0
+    estimated_tokens: 0
   });
   const [logs, setLogs] = useState([]);
   const [rejections, setRejections] = useState([]);
@@ -65,7 +64,7 @@ export function useBriefingStream() {
     setStatusMessage('');
     setIteration(1);
     setMaxIterations(2);
-    setTelemetry({ elapsed_seconds: 0, estimated_tokens: 0, estimated_cost_usd: 0 });
+    setTelemetry({ elapsed_seconds: 0, estimated_tokens: 0 });
     setLogs([]);
     setRejections([]);
     setMarkdownContent('');
@@ -137,7 +136,7 @@ export function useBriefingStream() {
     setIsStreaming(false);
     setCurrentAgent('Reviewer');
     setAgentStatus('passed');
-    setStatusMessage('Audit PASSED: Briefing verified and ready for export!');
+    setStatusMessage('Rule-based audit checks passed. Briefing ready for review.');
 
     if (data.markdown_content) {
       setMarkdownContent(data.markdown_content);
@@ -152,8 +151,7 @@ export function useBriefingStream() {
       setTelemetry((prev) => ({
         ...prev,
         elapsed_seconds: data.total_elapsed_seconds,
-        estimated_tokens: data.total_tokens || prev.estimated_tokens,
-        estimated_cost_usd: data.total_cost_usd || 0
+        estimated_tokens: data.total_tokens || prev.estimated_tokens
       }));
     }
 
@@ -237,7 +235,7 @@ export function useBriefingStream() {
   }, [resetState, startTimer, stopTimer, handleStreamEvent, handleTelemetryEvent, handleRejectionEvent, handleFinalDelivery]);
 
   /**
-   * Run realistic interactive presentation demo simulating multi-agent progression
+   * Run an illustrative presentation walkthrough with simulated agent events
    */
   const runInteractiveDemo = useCallback((inputTopic) => {
     resetState();
@@ -247,10 +245,10 @@ export function useBriefingStream() {
     setIsStreaming(true);
     setCurrentAgent('Researcher');
     setAgentStatus('in_progress');
-    setStatusMessage('Researcher querying primary source evidence & extracting quantitative metrics...');
+    setStatusMessage('Demo: simulating research-note generation and information extraction...');
     setIteration(1);
     setMaxIterations(2);
-    setTelemetry({ elapsed_seconds: 0.8, estimated_tokens: 580, estimated_cost_usd: 0.00 });
+    setTelemetry({ elapsed_seconds: 0, estimated_tokens: 0 });
     startTimer();
 
     const timestamp = () => new Date().toLocaleTimeString();
@@ -260,7 +258,7 @@ export function useBriefingStream() {
       {
         timestamp: timestamp(),
         agent: 'Researcher',
-        message: `Querying primary source evidence for: "${targetTopic}"`,
+        message: `Demo simulation: preparing illustrative research notes for "${targetTopic}". No live source search is performed.`,
         iteration: 1,
         status: 'info'
       }
@@ -273,29 +271,29 @@ export function useBriefingStream() {
         {
           timestamp: timestamp(),
           agent: 'Researcher',
-          message: 'Retrieved 14 primary source notes. Extracted 6 metrics & tagged 1 uncertainty.',
+          message: 'Demo simulation: illustrative research notes prepared. Figures and references are sample content, not independently verified.',
           iteration: 1,
           status: 'completed'
         },
         {
           timestamp: timestamp(),
           agent: 'Writer',
-          message: 'Synthesizing evidence: drafting 6 mandatory executive sections...',
+          message: 'Preparing an illustrative draft with the six required briefing sections...',
           iteration: 1,
           status: 'info'
         }
       ]);
       setCurrentAgent('Writer');
-      setStatusMessage('Writer compiling executive draft from verified research notes...');
-      setTelemetry((prev) => ({ ...prev, estimated_tokens: 1940 }));
+      setStatusMessage('Demo: Writer is compiling an illustrative draft from sample research notes...');
+
     }, 1200);
 
     // Stage 3: Writer finishes, Reviewer rejects on Iter 1 (~2.5s)
     const t2 = setTimeout(() => {
       const critique = {
-        audit_dimension: 'Metric Attribution',
-        failed_line: 'Capital investment and adoption scale expanded without explicit citation.',
-        remediation_note: 'Specify verified figure ($8.4B across 45 ventures) and cite primary benchmark.'
+        audit_dimension: 'Reference Ledger Completeness',
+        failed_line: 'A reference mentioned in the sample research notes is missing from the reference ledger.',
+        remediation_note: 'Illustrative review: demonstrate how missing reference entries can be identified by a ledger completeness check.'
       };
       setRejections([
         {
@@ -309,15 +307,15 @@ export function useBriefingStream() {
         {
           timestamp: timestamp(),
           agent: 'Reviewer',
-          message: '❌ REJECTED (Iter 1): Uncited metric detected in Market Context section.',
+          message: 'DEMO SIMULATION: The example draft is marked for revision because a sample reference entry is missing from the ledger.',
           iteration: 1,
           status: 'rejected'
         }
       ]);
       setCurrentAgent('Reviewer');
       setAgentStatus('rejected');
-      setStatusMessage('Reviewer gate triggered: Uncited claim rejected. Routing back to Writer for remediation.');
-      setTelemetry((prev) => ({ ...prev, estimated_tokens: 2840 }));
+      setStatusMessage('Demo: illustrating a review finding and routing the sample draft back to Writer.');
+
     }, 2500);
 
     // Stage 4: Writer remediates (~3.7s)
@@ -325,46 +323,37 @@ export function useBriefingStream() {
       setIteration(2);
       setCurrentAgent('Writer');
       setAgentStatus('in_progress');
-      setStatusMessage('Writer remediating draft: injecting tagged citations & verified metrics...');
+      setStatusMessage('Demo: illustrating a revision to the sample draft and its reference entries...');
       setLogs((prev) => [
         ...prev,
         {
           timestamp: timestamp(),
           agent: 'Writer',
-          message: 'Revised draft: attributed quantitative metrics directly to primary source ledger.',
+          message: 'Demo simulation: sample draft revised to demonstrate reference attribution. No factual verification is performed.',
           iteration: 2,
           status: 'completed'
         }
       ]);
-      setTelemetry((prev) => ({ ...prev, estimated_tokens: 3950 }));
+
     }, 3700);
 
-    // Stage 5: Reviewer verifies & approves (~4.9s)
+    // Stage 5: Reviewer completes illustrative rule-based checks (~4.9s)
     const t4 = setTimeout(() => {
       stopTimer();
       setCurrentAgent('Reviewer');
       setAgentStatus('passed');
-      setStatusMessage('Audit PASSED: All 6 mandatory sections verified against research notes. Zero phantom claims.');
+      setStatusMessage('Demo walkthrough complete: the illustrative example passed the configured rule-based checks.');
       setLogs((prev) => [
         ...prev,
         {
           timestamp: timestamp(),
           agent: 'Reviewer',
-          message: '✓ Audit passed — 6 sections verified against notes. Deterministic gate approved.',
+          message: 'Demo simulation: the example passed the configured structure and reference-presence checks. This is not independent fact-checking.',
           iteration: 2,
           status: 'passed'
         }
       ]);
-      setTelemetry({
-        elapsed_seconds: 28.4,
-        estimated_tokens: 4620,
-        estimated_cost_usd: 0.00,
-        verified_sources_count: 14,
-        key_findings_count: 6,
-        major_risks_count: 3,
-        research_confidence: 98.4,
-        verification_precision: 99.2
-      });
+
       const briefing = getBriefingForTopic(targetTopic);
       setMarkdownContent(briefing);
       setIsStreaming(false);
@@ -374,7 +363,7 @@ export function useBriefingStream() {
   }, [resetState, startTimer, stopTimer]);
 
   /**
-   * Instantly load cached demo briefing without waiting
+   * Instantly load illustrative demo briefing without running the backend
    */
   const loadDemoBriefing = useCallback((customTopic) => {
     resetState();
@@ -385,18 +374,12 @@ export function useBriefingStream() {
     setMarkdownContent(content);
     setCurrentAgent('Reviewer');
     setAgentStatus('passed');
-    setStatusMessage('⚡ Demo Briefing Loaded');
+    setStatusMessage('Demo briefing loaded. Illustrative content; not independently researched or verified.');
     setIteration(2);
     setMaxIterations(2);
     setTelemetry({
-      elapsed_seconds: 28.4,
-      estimated_tokens: 4620,
-      estimated_cost_usd: 0.00,
-      verified_sources_count: 14,
-      key_findings_count: 6,
-      major_risks_count: 3,
-      research_confidence: 98.4,
-      verification_precision: 99.2
+      elapsed_seconds: 0,
+      estimated_tokens: 0
     });
 
     setLogs(OFFLINE_SAMPLE_TELEMETRY.map((item) => ({
@@ -411,9 +394,9 @@ export function useBriefingStream() {
       {
         iteration: 1,
         timestamp: '11:00:21 AM',
-        audit_dimension: 'Metric Attribution',
-        failed_line: 'Enterprise adoption grew significantly without explicit source attribution.',
-        remediation_note: 'Specify exact percentage growth figure (340%) and cite primary benchmark source.'
+        audit_dimension: 'Reference Ledger Completeness',
+        failed_line: 'A reference mentioned in the sample research notes is missing from the reference ledger.',
+        remediation_note: 'Illustrative example of a reference-ledger completeness check.'
       }
     ]);
   }, [resetState]);

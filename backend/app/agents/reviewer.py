@@ -18,7 +18,7 @@ class ReviewerAgent:
     ) -> dict:
         logger.info(f"Reviewer Agent auditing draft (Iteration {iteration})")
         
-        # Apply deterministic audit rules ("The Teeth"), including verifying all verified sources are listed in the ledger
+        # Apply deterministic structural, uncertainty-handling, and reference-ledger checks.
         audit_result = audit_engine.audit_draft(
             draft_markdown,
             research_notes,

@@ -147,7 +147,8 @@ export async function exportPdf(content, topic, options = {}) {
   let curY = topMargin;
 
   const isAudited = options.isAudited !== false;
-  const topicTitle = topic || 'Verified Executive Briefing';
+  const isDemoMode = options.isDemoMode === true;
+  const topicTitle = topic || 'Research Briefing';
 
   function checkPageBreak(neededSpace = 20) {
     if (curY + neededSpace > maxY) {
@@ -178,23 +179,37 @@ export async function exportPdf(content, topic, options = {}) {
     doc.setFillColor(236, 253, 245);
     doc.setDrawColor(16, 185, 129);
     doc.setLineWidth(0.75);
-    doc.roundedRect(leftMargin, curY, 118, 18, 3, 3, 'FD');
+    doc.roundedRect(leftMargin, curY, 150, 18, 3, 3, 'FD');
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8);
     doc.setTextColor(5, 150, 105);
-    doc.text('AUDITED & APPROVED', leftMargin + 8, curY + 12);
+    doc.text('RULE-BASED AUDIT PASSED', leftMargin + 8, curY + 12);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(100, 116, 139);
-    doc.text(`Generated: ${new Date().toLocaleDateString()} | Multi-Agent OpenRouter Free Pipeline`, leftMargin + 128, curY + 12);
+    doc.text(`Generated: ${new Date().toLocaleDateString()} | Research Crew`, leftMargin + 160, curY + 12);
     curY += 28;
   } else {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(100, 116, 139);
-    doc.text(`Generated: ${new Date().toLocaleDateString()} | Deterministic Multi-Agent Synthesis`, leftMargin, curY + 10);
+    doc.text(`Generated: ${new Date().toLocaleDateString()} | Research Briefing`, leftMargin, curY + 10);
     curY += 24;
+  }
+
+  if (isDemoMode) {
+    const notice = 'DEMONSTRATION CONTENT: Figures, findings and references are illustrative sample data, not independently researched or verified information.';
+    const lines = doc.splitTextToSize(notice, contentWidth - 20);
+    const noticeHeight = lines.length * 11 + 14;
+    doc.setFillColor(255, 247, 237);
+    doc.setDrawColor(217, 119, 6);
+    doc.roundedRect(leftMargin, curY, contentWidth, noticeHeight, 3, 3, 'FD');
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(154, 52, 18);
+    doc.text(lines, leftMargin + 10, curY + 13);
+    curY += noticeHeight + 12;
   }
 
   // Accent Rule
@@ -367,14 +382,14 @@ export async function exportPdf(content, topic, options = {}) {
     doc.setLineWidth(0.5);
     doc.line(leftMargin, pageHeight - 34, leftMargin + contentWidth, pageHeight - 34);
 
-    doc.text('Confidential  •  The Research Crew Multi-Agent Pipeline', leftMargin, pageHeight - 22);
+    doc.text('The Research Crew  •  Research Briefing', leftMargin, pageHeight - 22);
     const pageStr = `Page ${p} of ${totalPages}`;
     doc.text(pageStr, pageWidth - rightMargin - doc.getTextWidth(pageStr), pageHeight - 22);
 
     // Running header on page 2+
     if (p > 1) {
-      doc.text('THE RESEARCH CREW  •  VERIFIED EXECUTIVE BRIEFING', leftMargin, 30);
-      const hdrStatus = 'AUDITED & APPROVED';
+      doc.text('THE RESEARCH CREW  •  RESEARCH BRIEFING', leftMargin, 30);
+      const hdrStatus = isAudited ? 'RULE-BASED AUDIT PASSED' : 'AUDIT NOT PASSED';
       doc.text(hdrStatus, pageWidth - rightMargin - doc.getTextWidth(hdrStatus), 30);
       doc.line(leftMargin, 36, leftMargin + contentWidth, 36);
     }
@@ -396,7 +411,8 @@ export async function exportDocx(content, topic, options = {}) {
 
   const blocks = parseMarkdownBlocks(content);
   const isAudited = options.isAudited !== false;
-  const topicTitle = topic || 'Verified Executive Briefing';
+  const isDemoMode = options.isDemoMode === true;
+  const topicTitle = topic || 'Research Briefing';
 
   const docxChildren = [
     new Paragraph({
@@ -407,17 +423,31 @@ export async function exportDocx(content, topic, options = {}) {
     new Paragraph({
       children: [
         new TextRun({
-          text: isAudited ? 'STATUS: AUDITED & APPROVED' : 'STATUS: SYNTHESIS COMPLETE',
+          text: isAudited ? 'STATUS: RULE-BASED AUDIT PASSED' : 'STATUS: AUDIT NOT PASSED',
           bold: true,
           color: isAudited ? '059669' : '4B5563'
         }),
         new TextRun({
-          text: `  |  Date: ${new Date().toLocaleDateString()}  |  Architecture: Deterministic Audit Engine`,
+          text: `  |  Date: ${new Date().toLocaleDateString()}  |  Review: Deterministic Rule-Based Checks`,
           color: '6B7280'
         })
       ],
       spacing: { after: 260 }
-    })
+    }),
+    ...(isDemoMode ? [
+      new Paragraph({
+        children: [
+          new TextRun({ text: 'DEMONSTRATION CONTENT: ', bold: true, color: '9A3412' }),
+          new TextRun({
+            text: 'Figures, findings and references are illustrative sample data, not independently researched or verified information.',
+            color: '9A3412'
+          })
+        ],
+        shading: { fill: 'FFF7ED' },
+        spacing: { after: 260 },
+        indent: { left: 120, right: 120 }
+      })
+    ] : [])
   ];
 
   for (const block of blocks) {
@@ -539,7 +569,7 @@ export async function exportDocx(content, topic, options = {}) {
       headers: {
         default: new Header({
           children: [new Paragraph({
-            text: 'THE RESEARCH CREW — VERIFIED EXECUTIVE BRIEFING',
+            text: 'THE RESEARCH CREW — RESEARCH BRIEFING',
             alignment: AlignmentType.RIGHT
           })]
         })
@@ -548,7 +578,7 @@ export async function exportDocx(content, topic, options = {}) {
         default: new Footer({
           children: [new Paragraph({
             children: [
-              new TextRun('Confidential • Audited & Approved Briefing                    Page '),
+              new TextRun('The Research Crew • Research Briefing                    Page '),
               PageNumber.CURRENT,
               new TextRun(' of '),
               PageNumber.TOTAL_PAGES

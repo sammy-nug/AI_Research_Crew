@@ -22,7 +22,7 @@ export function ReviewerDiffViewer({ rejections }) {
             <div className="flex items-center justify-between text-[11px] font-mono">
               <span className="text-red-400 font-semibold flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5" />
-                Iteration {rej.iteration} Audit Failure: {rej.audit_dimension || 'Claim Verification'}
+                Iteration {rej.iteration} Audit Failure: {rej.audit_dimension || 'Rule-Based Review'}
               </span>
               <span className="text-neutral-500 text-[10px]">{rej.timestamp}</span>
             </div>

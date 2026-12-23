@@ -1,181 +1,232 @@
 /**
- * Offline Emergency Sample Briefings
- * Used for instant demo presentation fallbacks when rate-limited or offline.
+ * Illustrative Offline Demo Briefings
+ *
+ * These examples demonstrate the briefing layout and workflow only.
+ * They are not live research, and their sample references are not real sources.
  */
+
+const DEMO_NOTICE = `> **DEMONSTRATION CONTENT — NOT VERIFIED RESEARCH**
+>
+> This is illustrative sample material used to demonstrate the briefing interface.
+> It does not represent live source retrieval, independently verified facts,
+> actual market measurements, or validated recommendations.
+`;
 
 export const OFFLINE_SAMPLE_BRIEFING = `# Executive Summary
 
-The global autonomous enterprise software systems landscape has reached critical deployment and validation milestones in 2026. Industry benchmarks indicate a **340% increase** in enterprise adoption of multi-agent collaborative workflows across Tier-1 technology and financial services organizations. This executive briefing document synthesizes market context, competitive landscape, key performance benchmarks, risk vectors, and strategic recommendations governing autonomous multi-agent software infrastructure.
+${DEMO_NOTICE}
 
-> [!NOTE]
-> This executive briefing was compiled with line-item citation provenance against verified industry reports and benchmark evaluation suites.
+This example demonstrates how a multi-agent research workflow can organize a topic into an executive briefing. It illustrates how a Researcher may prepare notes, a Writer may structure those notes, and a Reviewer may apply rule-based document checks.
+
+The sample does not make factual claims about market size, adoption rates, vendor performance, or industry benchmarks.
 
 ---
 
 # Market Context
 
-The enterprise automation market has evolved from single-prompt generation wrappers to autonomous multi-agent orchestration. Key operational dynamics driving sector adoption include:
+This section demonstrates how an executive briefing can organize background information.
 
-1. **Shift to Verifiable Auditability**: Enterprise organizations are abandoning unconstrained agent loops in favor of strict reviewer quality gates that audit claim attribution and metric provenance [Ref 1].
-2. **Low-Latency In-Memory Context Transmission**: High-throughput deployments leverage direct in-memory context handoffs between specialized processing nodes to eliminate database transmission latency [Ref 2].
-3. **Cost Optimization & Open-Weights Model Routing**: Enterprises are implementing dynamic model routing to optimize infrastructure expenditure and achieve near-zero marginal execution overhead [Ref 3].
+Potential areas for a real research exercise include:
+
+1. **Industry Overview:** Define the market, its boundaries, and the questions the research should answer.
+2. **Technology Landscape:** Identify relevant technologies and distinguish established capabilities from emerging proposals.
+3. **Adoption Considerations:** Examine potential use cases, implementation barriers, and the evidence needed to assess adoption.
+
+Any factual statements added to a real briefing should be supported by sources that have been independently checked.
 
 ---
 
 # Key Competitors & Metrics
 
-| Platform / Vendor | Architecture Type | Audit & Compliance Gate | Avg Latency (s) | Unit Operating Cost | Market Adoption |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Enterprise Alpha** | Multi-Agent (3-Role) | Deterministic Line Audit | 28.4s | **$0.00** (Open Tier) | **340% YoY** Growth |
-| System Crew Tech | Sequential Workflow | Human-in-the-Loop | 45.2s | $12.50 / 1k Briefings | 185% YoY Growth |
-| AutoNode Matrix | Graph-Based Consensus | Conversational Review | 52.1s | $18.20 / 1k Briefings | 140% YoY Growth |
-| State Graph Solutions | State Machine | Programmatic Guardrails | 31.0s | $8.40 / 1k Briefings | 210% YoY Growth |
+The following is a structural example, not a real competitor comparison.
 
-### Primary Quantitative Metrics
-- **Verification Accuracy**: Automated compliance gates achieved **99.2% precision** in detecting uncited data assertions during baseline benchmark trials [Ref 2].
-- **Processing & Revision Efficiency**: 87% of intelligence drafts pass verification on initial synthesis; 13% undergo secondary automated remediation within 2 iteration cycles [Ref 1].
-- **Execution Latency**: Average end-to-end multi-agent research synthesis completed in **28.4 seconds** [Ref 3].
+| Example Entry | Area to Investigate | Evidence Required |
+| :--- | :--- | :--- |
+| Example Organization A | Product capabilities | Official product documentation |
+| Example Organization B | Deployment approach | Published technical documentation |
+| Example Organization C | Commercial strategy | Public filings or company disclosures |
+
+### Example Metrics to Investigate
+
+- **Performance:** Define the measurement method and test conditions before comparing results.
+- **Operating Cost:** Identify the cost components, assumptions, and reporting period.
+- **Adoption:** Establish a reliable definition of adoption and identify the underlying dataset.
+
+No numerical benchmark values are supplied in this demonstration.
 
 ---
 
 # Risks & Regulations
 
-- **Data Attribution Integrity**: Unverified automated outputs risk introducing unbacked data points into strategic decision pipelines. *Mitigation: Mandatory line-item cross-referencing against primary verified source ledgers [Ref 1].*
-- **Uncertainty Masking**: Automated systems tend to frame speculative hypotheses as settled facts. *Mitigation: Mandatory \`[UNCERTAIN: reason]\` tagging protocol for research nodes [Ref 2].*
-- **API Endpoint Outages**: Dependence on single external cloud endpoints can disrupt live operations. *Mitigation: Multi-endpoint fallback routing with client-side document buffering [Ref 3].*
+- **Evidence Quality:** Unsupported statements can make a briefing misleading. *Suggested approach: retain source details and distinguish established facts from assumptions.*
+- **Uncertainty:** Emerging technologies may have incomplete or conflicting evidence. *Suggested approach: label uncertain claims and explain what additional evidence is needed.*
+- **Regulatory Change:** Requirements can vary by jurisdiction and change over time. *Suggested approach: consult current official regulatory publications before making compliance conclusions.*
+
+These are illustrative risk categories, not an assessment of a specific organization or industry.
 
 ---
 
 # Strategic Recommendations
 
-1. **Deploy Bounded Iteration Boundaries**: Restrict automated revision cycles to a maximum of **2 attempts** to guarantee deterministic execution bounds and prevent unconstrained resource usage [Ref 1].
-2. **Implement Dual-Pane Telemetry**: Expose process execution logs and audit diffs directly in executive dashboards to maintain transparency [Ref 2].
-3. **Adopt Standardized Schema Architecture**: Mandate rigid 6-heading structural standards across all synthesis engines to ensure predictable executive document compilation [Ref 3].
+1. **Define the Research Scope:** Establish the questions, geography, timeframe, and evidence standards before gathering information.
+2. **Document Source Provenance:** Record the origin, publication date, and relevant section for each source used.
+3. **Separate Findings from Assumptions:** Make uncertainty visible and avoid presenting estimates as established facts.
+4. **Review Before Distribution:** Use rule-based checks as a quality-control aid, not as a substitute for independent fact-checking.
+
+These are example research-process recommendations, not validated business advice.
 
 ---
 
 # Verified Source Ledger
 
-1. **[Ref 1: Primary Source]** *Enterprise Autonomous Systems & Workflows Report 2026*, Industrial AI Tech Institute (Published Sept 2026).
-2. **[Ref 2: Benchmark Suite]** *Verifiable Guardrails in Distributed Operational Pipelines*, Open Systems Journal, Vol. 14, pp. 102–118.
-3. **[Ref 3: Gateway Telemetry Log]** OpenRouter Gateway Telemetry & Free Tier Routing Ledger (Captured Oct 2026).
+This required heading is retained for compatibility with the document structure. No sources have been retrieved or verified in this offline demonstration.
+
+- **[Reference Placeholder A]** Replace with an independently checked source before using a real briefing.
+- **[Reference Placeholder B]** Add the publication title, publisher, date, and relevant URL after checking the source.
+- **[Reference Placeholder C]** Confirm that the source supports the specific claim attributed to it.
 `;
 
 export const FUSION_SAMPLE_BRIEFING = `# Executive Summary
 
-The global commercial fusion energy sector has crossed critical engineering validation milestones in 2026, transitioning from scientific net-energy demonstrations ($Q > 1.0$) to commercial pilot plant engineering. Global private capital investment in fusion enterprises reached **$8.4B across 45 private ventures**, with primary commercial reactor operations slated between 2028 and 2034. This executive briefing synthesizes key market context, competitive reactor benchmarks, risk vectors, and strategic recommendations for executive stakeholders.
+${DEMO_NOTICE}
 
-> [!NOTE]
-> This executive briefing document represents a verified research briefing compiled with line-item citation provenance against primary industry reports and regulatory filings.
+This example demonstrates how a briefing about commercial fusion energy could be structured. It is not a current assessment of fusion technology, company progress, investment, reactor timelines, or commercial readiness.
+
+A real assessment would need to distinguish experimental results, engineering milestones, proposed pilot projects, and demonstrated commercial operation.
 
 ---
 
 # Market Context
 
-The commercial fusion landscape has rapidly shifted from government-funded megaprojects toward agile private ventures. Primary operational dynamics include:
+A research exercise on commercial fusion energy could investigate:
 
-1. **High-Temperature Superconducting (HTS) Magnets**: Commercial REBCO magnet manufacturing enables magnetic field strengths exceeding 20 Tesla, dramatically compressing tokamak volumetric requirements [Ref 1].
-2. **Alternative Confinement Architectures**: Private ventures are deploying advanced stellarators, field-reversed configurations (FRCs), and magneto-inertial systems to circumvent plasma instability thresholds [Ref 3].
-3. **Streamlined Regulatory Carve-Outs**: The US Nuclear Regulatory Commission (NRC) has established distinct Part 30 materials licensing frameworks for fusion, bypassing protracted Part 50 fission reactor regulatory burdens [Ref 2].
+1. **Confinement Approaches:** Compare the main technical approaches and the evidence supporting each.
+2. **Engineering Challenges:** Examine materials, magnets, plasma control, heat handling, and fuel-cycle requirements.
+3. **Commercial Readiness:** Distinguish announced plans from independently demonstrated technical milestones.
+4. **Regulatory Environment:** Review the current requirements in each relevant jurisdiction using official publications.
+
+These are suggested research areas, not findings from a completed source review.
 
 ---
 
 # Key Competitors & Metrics
 
-| Venture / Project | Confinement Type | Magnet Technology | Target Q (Plasma) | Commercial Pilot Target | Capital Raised |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Commonwealth Fusion (SPARC)** | Compact Tokamak | 20T HTS REBCO | Q > 11 | 2028–2030 | **$2.1B** |
-| Helion Energy (Polaris) | Magneto-Inertial Fusion | Pulsed Magnetic Field | Direct Electricity | 2028 | $612M |
-| TAE Technologies (Da Vinci) | Field-Reversed Configuration | Neutral Beam + HTS | Net Energy | 2031 | $1.2B |
-| Tokamak Energy (ST-E1) | Spherical Tokamak | High-Field HTS | Q > 5 | 2033 | $350M |
+The following table is a research-planning template. The entries are placeholders, not verified company assessments.
 
-### Primary Quantitative Metrics
-- **Triple Product Benchmark**: CFS achieved 1.2 × 10²¹ keV·s·m⁻³ in plasma confinement scaling tests, exceeding breakeven density-temperature margins [Ref 3].
-- **Levelized Cost of Electricity (LCOE)**: Target commercial baseload range **$45–$65/MWh** post-2035 at Nth-of-a-kind deployment scale [Ref 1].
-- **Total Sector Capital**: **$8.4B total capital investment** deployed across 45 private fusion ventures [Ref 1].
+| Example Entry | Research Area | Evidence to Collect |
+| :--- | :--- | :--- |
+| Fusion Project A | Confinement design | Technical publications and project documentation |
+| Fusion Project B | Engineering milestones | Published experimental results |
+| Fusion Project C | Commercial development | Official project announcements and filings |
+
+### Example Metrics to Investigate
+
+- **Plasma Performance:** Record the precise experimental conditions and definitions used.
+- **Engineering Milestones:** Distinguish completed tests from announced future targets.
+- **Project Financing:** Use attributable public disclosures and identify the reporting date.
+- **Commercial Timelines:** Label company targets as projections, not confirmed outcomes.
+
+No technical performance figures, investment totals, or commercial dates are asserted in this example.
 
 ---
 
 # Risks & Regulations
 
-- **Tritium Self-Sufficiency Deficit**: Global civilian tritium inventory is under 25kg, necessitating self-sustaining breeder blanket validation. *Mitigation: Mandatory lithium-6 ceramic breeder modules tested in continuous high-flux neutron test facilities [Ref 1].*
-- **Materials Degradation under 14 MeV Neutrons**: First-wall component damage (displacements per atom) limits structural longevity. *Mitigation: Enforced qualification of reduced-activation ferritic-martensitic (RAFM) alloys [Ref 3].*
-- **Grid Interconnection Licensing Delays**: Interconnection queue backlogs risk postponing pilot facility energization. *Mitigation: Brownfield repowering agreements leveraging existing retired thermal plant transmission switchyards [Ref 2].*
+- **Technical Feasibility:** Experimental performance does not automatically establish commercial viability. *Suggested approach: assess the evidence and engineering steps still required.*
+- **Materials and Fuel Cycle:** Investigate material durability and fuel-cycle requirements using current technical literature.
+- **Regulatory Requirements:** Check applicable official rules and guidance for the relevant jurisdiction.
+- **Project Delivery:** Assess the uncertainty in construction, financing, supply chains, and grid connection plans.
+
+These are illustrative research topics, not verified findings about a particular project.
 
 ---
 
 # Strategic Recommendations
 
-1. **Prioritize Brownfield Site Repowering**: Secure long-term leases on retired coal generation facilities to immediately access gigawatt-scale transmission substations and water rights [Ref 2].
-2. **Consortia-Level REBCO Procurement**: Establish multi-venture procurement syndicates to scale high-temperature superconductor tape manufacturing and drive tape cost below $30/kA-m [Ref 1].
-3. **Standardize Tritium Breeding Qualification**: Partner with national laboratories to deploy standardized liquid lead-lithium test loops before final reactor assembly [Ref 3].
+1. **Use Primary Technical Material:** Prioritize published experimental results, technical papers, and official project documentation.
+2. **Separate Milestones from Targets:** Clearly distinguish completed demonstrations from future company objectives.
+3. **Track Regulatory Sources:** Record the jurisdiction, issuing authority, publication date, and current status of relevant rules.
+4. **State Research Limitations:** Explain gaps in the available evidence and avoid unsupported commercial conclusions.
+
+These are example research-process recommendations, not a validated investment or engineering assessment.
 
 ---
 
 # Verified Source Ledger
 
-1. **[Ref 1: Primary Source]** *Global Fusion Industry Annual Report 2026*, Fusion Industry Association (FIA) (Published Aug 2026).
-2. **[Ref 2: Regulatory Filing]** *NRC SECY-23-0001: Regulatory Framework for Fusion Energy Systems*, US Nuclear Regulatory Commission.
-3. **[Ref 3: Technical Benchmark]** *High-Temperature Superconducting Magnet Scalability in Commercial Tokamaks*, Nuclear Fusion Journal, Vol. 66, No. 4.
+This required heading is retained for compatibility with the document structure. No sources have been retrieved or verified in this offline demonstration.
+
+- **[Reference Placeholder A]** Replace with an independently checked technical publication.
+- **[Reference Placeholder B]** Add the relevant official regulatory publication after checking it.
+- **[Reference Placeholder C]** Add an official project disclosure and confirm which claims it supports.
 `;
 
 export function getBriefingForTopic(topic) {
   if (!topic) return OFFLINE_SAMPLE_BRIEFING;
+
   const lower = topic.toLowerCase();
-  if (lower.includes('fusion') || lower.includes('reactor') || lower.includes('energy')) {
+
+  if (
+    lower.includes('fusion') ||
+    lower.includes('reactor') ||
+    lower.includes('energy')
+  ) {
     return FUSION_SAMPLE_BRIEFING;
   }
+
   return OFFLINE_SAMPLE_BRIEFING;
 }
 
 export const OFFLINE_SAMPLE_TELEMETRY = [
   {
-    agent: "Researcher",
-    status: "completed",
-    status_message: "Gathered 14 primary source notes. Extracted 6 metrics & tagged 1 uncertain claim.",
+    agent: 'Researcher',
+    status: 'completed',
+    status_message:
+      'Demo simulation: illustrative research notes prepared. No live source search or source verification was performed.',
     iteration: 1,
     max_iterations: 2,
-    telemetry: { elapsed_seconds: 6.2, estimated_tokens: 850, estimated_cost_usd: 0 },
     rejection_critique: null
   },
   {
-    agent: "Writer",
-    status: "completed",
-    status_message: "Drafted 6 mandatory executive sections from research notes.",
+    agent: 'Writer',
+    status: 'completed',
+    status_message:
+      'Demo simulation: organized sample material into the six required briefing sections.',
     iteration: 1,
     max_iterations: 2,
-    telemetry: { elapsed_seconds: 14.8, estimated_tokens: 1920, estimated_cost_usd: 0 },
     rejection_critique: null
   },
   {
-    agent: "Reviewer",
-    status: "rejected",
-    status_message: "Draft rejected on Iteration 1. Uncited metric detected in Market Context section.",
+    agent: 'Reviewer',
+    status: 'rejected',
+    status_message:
+      'Demo simulation: the example draft is marked for revision to demonstrate a review finding.',
     iteration: 1,
     max_iterations: 2,
-    telemetry: { elapsed_seconds: 21.3, estimated_tokens: 2740, estimated_cost_usd: 0 },
     rejection_critique: {
-      audit_dimension: "Metric Attribution",
-      failed_line: "Enterprise adoption grew significantly without explicit source attribution.",
-      remediation_note: "Specify exact percentage growth figure (340%) and cite primary benchmark source."
+      audit_dimension: 'Reference Presence',
+      failed_line:
+        'Illustrative sample claim requires a corresponding reference entry.',
+      remediation_note:
+        'Demonstrate how a reference entry could be added. This is not a real source-verification result.'
     }
   },
   {
-    agent: "Writer",
-    status: "completed",
-    status_message: "Revised Market Context section addressing Reviewer remediation note.",
+    agent: 'Writer',
+    status: 'completed',
+    status_message:
+      'Demo simulation: revised the illustrative draft to demonstrate a response to the review finding.',
     iteration: 2,
     max_iterations: 2,
-    telemetry: { elapsed_seconds: 31.0, estimated_tokens: 3890, estimated_cost_usd: 0 },
     rejection_critique: null
   },
   {
-    agent: "Reviewer",
-    status: "passed",
-    status_message: "Audit PASSED: All 6 sections verified against research notes. Zero phantom claims.",
+    agent: 'Reviewer',
+    status: 'passed',
+    status_message:
+      'Demo simulation: the example passed configured document checks. No independent factual verification was performed.',
     iteration: 2,
     max_iterations: 2,
-    telemetry: { elapsed_seconds: 36.5, estimated_tokens: 4620, estimated_cost_usd: 0 },
     rejection_critique: null
   }
 ];

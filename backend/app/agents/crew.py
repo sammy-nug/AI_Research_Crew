@@ -17,10 +17,10 @@ def get_crewai_llm():
 
 def create_researcher_agent(llm=None) -> Agent:
     return Agent(
-        role="Senior Fact & Metric Researcher",
-        goal="Conduct comprehensive factual analysis, quantitative metric extraction, and citation mapping on the requested research topic.",
+        role="Research Synthesis Analyst",
+        goal="Synthesize available knowledge on the requested topic, identify supportable quantitative information, and extract relevant reference details.",
         backstory="""You are Agent 1 in a 3-agent collaborative research crew. 
-You gather detailed market dynamics, competitive entity profiles, technical benchmarks, risk vectors, regulatory standards, and verified primary source citations.
+You synthesize available knowledge about market dynamics, competitive entities, technical benchmarks, risk vectors, and regulatory standards. Include reference details when supportable, but do not claim live source retrieval or independent source verification.
 MANDATORY CONSTRAINT: You must explicitly tag any speculative, ambiguous, or unverified data points using [UNCERTAIN: reason for uncertainty].""",
         verbose=True,
         allow_delegation=False,
@@ -40,7 +40,8 @@ You construct executive briefings that MUST contain all 6 mandatory top-level H1
 # Strategic Recommendations
 # Verified Source Ledger
 
-All content MUST focus exclusively on the research topic, including tabular data comparisons and bulleted risk vectors with mitigations.""",
+All content MUST focus exclusively on the research topic, including tabular data comparisons and bulleted risk vectors with mitigations.
+Use only information supported by the supplied research notes. Do not invent quantitative figures, competitors, citations, or source metadata. Listing references does not establish their authenticity or independent verification.""",
         verbose=True,
         allow_delegation=False,
         llm=llm or get_crewai_llm()
@@ -49,9 +50,9 @@ All content MUST focus exclusively on the research topic, including tabular data
 def create_reviewer_agent(llm=None) -> Agent:
     return Agent(
         role="Compliance & Quality Audit Reviewer",
-        goal="Audit executive briefing drafts against mandatory structural dimensions, source attribution standards, and ensure the total number of verified sources are all listed in the document's Verified Source Ledger for reference.",
+        goal="Review executive briefing drafts for required section structure, conservative handling of uncertain information, and reference-ledger completeness.",
         backstory="""You are Agent 3 ('The Teeth') in a 3-agent research crew enforcing quality control.
-You verify that all 6 mandatory sections are fully present, that every metric maps cleanly to primary source notes without hallucination, and that the total number of verified sources are all explicitly listed in the '# Verified Source Ledger' section of the document for reference.""",
+You review whether all 6 mandatory sections are present, uncertain information is framed conservatively, and extracted reference entries and inline citations are represented in the '# Verified Source Ledger'. You do not independently verify source authenticity or factual accuracy.""",
         verbose=True,
         allow_delegation=False,
         llm=llm or get_crewai_llm()
@@ -66,8 +67,8 @@ class ResearchCrewWorkflow:
 
     def create_crew(self, topic: str) -> Crew:
         research_task = Task(
-            description=f"Conduct factual research and metric extraction for topic: '{topic}'",
-            expected_output="Structured research notes with quantitative metrics, citations, and [UNCERTAIN: ...] tags.",
+            description=f"Synthesize available knowledge about '{topic}', identifying supportable information, quantitative details, and relevant reference entries.",
+            expected_output="Structured research notes based on available model knowledge and supplied context, with supportable quantitative information, reference details, and [UNCERTAIN: ...] tags.",
             agent=self.researcher
         )
 
@@ -78,8 +79,8 @@ class ResearchCrewWorkflow:
         )
 
         review_task = Task(
-            description="Audit the drafted executive briefing for 6 mandatory sections, source citations, and verify that all verified sources are listed in the document's '# Verified Source Ledger' section for reference.",
-            expected_output="Final audited executive briefing or audit critique report.",
+            description="Review the drafted executive briefing for the 6 mandatory sections, uncertainty handling, and reference-ledger completeness.",
+            expected_output="Final research briefing that passed configured rule-based checks, or an audit critique report.",
             agent=self.reviewer
         )
 

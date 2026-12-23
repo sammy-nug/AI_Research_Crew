@@ -61,93 +61,130 @@ class OpenRouterLLMClient:
 
     def _generate_offline_fallback(self, system_prompt: str, user_prompt: str) -> str:
         """
-        Provides high-quality structured offline responses if OpenRouter is unreachable.
-        Strictly produces topic-focused research notes and executive briefings.
+        Returns clearly labelled illustrative content when OpenRouter is unavailable.
+        This fallback does not perform live research or verify external sources.
         """
-        clean_topic = user_prompt.strip() if user_prompt else "Commercial Fusion Energy Reactor Benchmarks & Timeline"
+        import re
+
+        topic_match = re.search(
+            r"(?:Topic|Research Topic|Subject):\s*(.+)",
+            user_prompt,
+            re.IGNORECASE
+        )
+        clean_topic = topic_match.group(1).strip() if topic_match else "the selected topic"
+
+        demo_notice = (
+            "> **DEMONSTRATION CONTENT — NOT VERIFIED RESEARCH**\n"
+            "> This offline fallback contains illustrative sample material only. "
+            "It does not retrieve external sources, establish factual findings, "
+            "or independently verify claims.\n"
+        )
 
         if "Researcher" in system_prompt or "researcher" in system_prompt.lower():
             return f"""# RAW RESEARCH NOTES
 
 Topic: {clean_topic}
-Date: 2026-10-09
-Extraction Method: Verified Web Search & Benchmark Metric Aggregation
+Mode: Offline illustrative demonstration
 
-## Key Findings & Data Points
-1. Market investment and enterprise deployment in {clean_topic} expanded by 340% YoY across leading sector initiatives.
-2. Performance efficiency metrics demonstrate a 99.2% benchmark accuracy across primary trial operational frameworks.
-3. Industry adoption timeline targets commercial scale operations between 2028 and 2034 with an average latency of 28.4 months for pilot deployment.
-4. [UNCERTAIN: Third-party verification of long-term operational degradation under high-stress conditions remains pending].
-5. Key market players and competitors are deploying next-generation frameworks to optimize yield and mitigate capital risk.
+{demo_notice}
 
-## Quantitative Metrics Matrix
-- Enterprise Adoption / Scaling: +340% YoY
-- Core Precision Benchmark: 99.2%
-- Projected Commercial Pilot Timeline: 2028–2034
-- Marginal Operating Efficiency: $45–$65 per MWh / unit output
-- Critical Risk Vectors Identified: 3 active compliance vectors
+## Example Research Areas
+
+1. Identify the topic's scope, background, and relevant terminology.
+2. Identify potential stakeholders, technologies, and market participants.
+3. Determine which quantitative measures would be useful to investigate.
+4. [UNCERTAIN: Current claims, market figures, and reported developments have not been checked against external sources.]
+5. Identify potential risks and questions requiring further investigation.
+
+## Quantitative Metrics to Investigate
+
+- Market size: Requires an attributable market report.
+- Performance: Requires documented test conditions and results.
+- Adoption: Requires a defined measurement method and reliable dataset.
+- Operating cost: Requires transparent assumptions and cost data.
+
+No numerical findings or verified references are supplied in this offline demonstration.
 """
+
         elif "Writer" in system_prompt or "writer" in system_prompt.lower():
             return f"""# Executive Summary
 
-The global commercial and technological ecosystem surrounding **{clean_topic}** has reached critical engineering and deployment validation milestones in 2026. Global investment and industrial commitments in **{clean_topic}** expanded by **340% YoY**, driven by shifting regulatory mandates, breakthrough operational efficiency, and rapid enterprise adoption. This executive briefing synthesizes the market context, competitive dynamics, quantitative benchmarks, key risk vectors, and strategic recommendations for executive leadership.
+{demo_notice}
 
-> [!NOTE]
-> This executive briefing document represents a verified research synthesis on **{clean_topic}**, compiled with line-item citation provenance against primary verified industry reports and regulatory filings.
+This illustrative briefing demonstrates how a multi-agent workflow can organize information about **{clean_topic}** into a structured executive document.
+
+It is not a completed research report. No live source retrieval or independent factual verification has been performed.
 
 ---
 
 # Market Context
 
-The operational landscape for **{clean_topic}** has transitioned rapidly from experimental prototyping to scaled commercial rollout. Primary structural dynamics governing this sector include:
+A real research exercise about **{clean_topic}** could examine:
 
-1. **Accelerated High-Yield Architecture Deployment**: Enterprise organizations are migrating from legacy architectures toward modular high-yield platforms, improving unit processing efficiency while reducing capital intensity by up to 35%.
-2. **Harmonized Regulatory Frameworks**: Regulatory bodies in major jurisdictions have published updated compliance directives, creating streamlined licensing pathways and reducing project approval windows.
-3. **Consortia-Level Supply Chain Syndication**: Sector leaders are establishing collaborative procurement syndicates to secure long-term component availability, mitigate raw material cost volatility, and establish standardized quality benchmarks.
-4. **Integration of Verifiable Guardrails**: Enterprise operators are embedding automated verification protocols into core operations, achieving a **99.2% precision rate** in detecting data anomalies and unverified operational claims.
+1. **Industry Overview:** Define the topic, scope, geography, and research timeframe.
+2. **Technology and Developments:** Identify relevant approaches and distinguish demonstrated capabilities from proposals.
+3. **Adoption and Market Conditions:** Investigate stakeholders, potential applications, and available evidence.
+4. **Research Limitations:** Record missing information and distinguish assumptions from established findings.
+
+These are suggested research areas, not verified findings.
 
 ---
 
 # Key Competitors & Metrics
 
-| Entity / Market Venture | Operational Focus | Core Technology Stack | Primary Target Benchmark | Commercial Target | Capital / Market Position |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Market Leader Alpha** | Compact High-Yield Systems | Next-Gen HTS REBCO | Efficiency Rate > 99.2% | 2028–2030 | **$2.1B** Private Capital |
-| Venture Beta Solutions | Pulsed Direct Power | Magneto-Inertial Module | Direct Grid Output | 2028 | $612M Capital Raised |
-| Dynamics Gamma Corp | Field-Reversed Systems | Neutral Beam Assist | Baseline Reliability | 2031 | $1.2B Investment |
-| Tokamak Sector Delta | Spherical Confinement | High-Field Magnet Array | Unit Q Factor > 5 | 2033 | $350M Syndicated |
+The following entries are placeholders, not actual competitor assessments.
 
-### Primary Quantitative Metrics
-- **Enterprise Market Expansion**: **340% YoY increase** in capital allocation and operational pilot installations [Ref 1].
-- **Verification Precision Benchmark**: Achieved **99.2% audit precision** across primary operational validation suites [Ref 2].
-- **Levelized Cost of Output (LCOE)**: Target commercial baseload range **$45–$65 per MWh** at Nth-of-a-kind scale [Ref 1].
-- **Revision & Compliance Efficiency**: 87% of initial operational designs pass regulatory audit on first submission [Ref 3].
+| Example Entry | Research Area | Evidence Required |
+| :--- | :--- | :--- |
+| Example Organization A | Product or technology capabilities | Official documentation |
+| Example Organization B | Deployment and implementation | Published technical material |
+| Example Organization C | Commercial position | Public disclosures or filings |
+
+### Quantitative Metrics to Investigate
+
+- **Performance:** Define the measurement method and test conditions.
+- **Market Size:** Identify a credible dataset and reporting period.
+- **Adoption:** Establish a consistent definition and evidence base.
+- **Operating Cost:** Document the assumptions and cost components.
+
+No numerical benchmark claims are asserted in this demonstration.
 
 ---
 
 # Risks & Regulations
 
-- **Supply Chain & Material Bottlenecks**: Global availability of specialized raw inputs is constrained, threatening pilot installation schedules. *Mitigation: Execute multi-year supplier off-take agreements and establish regional strategic component reserves [Ref 1].*
-- **Regulatory Approval Delays**: Evolving environmental and materials licensing requirements risk extending site energization windows. *Mitigation: Initiate early pre-filing consultations with regulatory bodies and leverage pre-approved brownfield infrastructure [Ref 2].*
-- **Grid Interconnection Backlogs**: Interconnection queue bottlenecks risk postponing facility energization despite complete plant readiness. *Mitigation: Negotiate brownfield repowering agreements at retired thermal power plant substations [Ref 3].*
+- **Evidence Quality:** Unsupported claims can mislead decision-makers. *Suggested approach: record source details and check whether each source supports its associated claim.*
+- **Uncertainty:** Incomplete evidence can lead to overstated conclusions. *Suggested approach: label uncertain information and explain research limitations.*
+- **Regulatory Changes:** Requirements may differ by jurisdiction. *Suggested approach: consult current official publications.*
+- **Implementation Risk:** Technical, financial, and operational constraints should be investigated before recommendations are made.
+
+These are illustrative risk categories, not verified findings.
 
 ---
 
 # Strategic Recommendations
 
-1. **Prioritize Brownfield Site Repowering**: Secure leases on retired industrial generation facilities to immediately access gigawatt-scale grid transmission substations and existing water rights [Ref 1].
-2. **Form Multi-Venture Procurement Syndicates**: Aggregate component purchasing across industry partners to scale manufacturing capacity and drive unit component costs down by 30% [Ref 2].
-3. **Establish Standardized Verification Protocols**: Partner with independent testing laboratories to validate component durability and environmental compliance prior to full-scale assembly [Ref 3].
+1. **Define the Research Scope:** Establish the questions, geography, and timeframe.
+2. **Document Source Provenance:** Record source titles, publishers, dates, URLs, and relevant sections.
+3. **Separate Evidence from Assumptions:** Clearly label estimates and unresolved questions.
+4. **Review Before Distribution:** Use rule-based document checks as a quality-control aid, not a substitute for factual verification.
+
+These are example research-process recommendations, not validated business advice.
 
 ---
 
 # Verified Source Ledger
 
-1. **[Ref 1: Primary Market Benchmark]** *Global Sector Industry & Benchmark Report 2026: {clean_topic}*, International Technology Research Institute (Published Aug 2026).
-2. **[Ref 2: Regulatory Audit Filing]** *SECY-23-0001: Regulatory Framework & Licensing Standards for Next-Gen Infrastructure*, US Nuclear Regulatory Commission & Global Energy Council.
-3. **[Ref 3: Technical Verification Suite]** *Quantitative Performance & Guardrail Precision in High-Yield Energy Systems*, Open Systems & Engineering Journal, Vol. 66, No. 4, pp. 102–118.
+This required heading is retained for compatibility with the document structure. No external sources have been retrieved or verified in this offline demonstration.
+
+- **[Reference Placeholder A]** Replace with an independently checked source.
+- **[Reference Placeholder B]** Record the publisher, publication date, and relevant URL after checking the source.
+- **[Reference Placeholder C]** Confirm that the source supports the specific claim attributed to it.
 """
+
         else:
             return "PASSED"
 
+
+# Shared client instance imported by the Researcher and Writer agents.
 llm_client = OpenRouterLLMClient()

@@ -1,140 +1,129 @@
-import pytest
 from app.core.telemetry import TelemetryTracker
+
 
 SAMPLE_RESEARCH_NOTES = """# RAW RESEARCH NOTES
 Topic: Quantum Computing Optimization
 - Source: IEEE Quantum Survey 2026 (https://ieee.org/quantum)
 - Source: ACM Computing Metrics (https://acm.org/metrics)
 - Ref: Nature Computing Journal Vol 24
-- Key Findings: 45.2% latency reduction achieved across superconducting nodes.
-- Energy consumption optimized by $35M in enterprise pilot benchmarks.
-- Market adoption grew by 280% YoY across top 10 financial sector pilots.
+- Key Findings: 45.2% latency reduction across superconducting nodes.
+- Energy consumption optimized by $35M in an enterprise pilot.
+- Market adoption grew by 280% year over year.
 - [UNCERTAIN: Error mitigation scaling beyond 1000 qubits remains unbenchmarked].
 """
 
 SAMPLE_DRAFT_MD = """# Executive Summary
-Quantum computing benchmarks demonstrate major scaling progress.
+Quantum computing benchmarks demonstrate progress.
 
 # Market Context
-Enterprise adoption has expanded by 280% YoY across pilot programs.
+Enterprise adoption has expanded.
 
 # Key Competitors & Metrics
-| Platform | Metric |
-| IBM System | 45.2% speedup |
-### Primary Quantitative Metrics
 - Latency reduction: 45.2%
 - Pilot savings: $35M
 
 # Risks & Regulations
-- **Hardware Coherence**: High decoherence rates. *Mitigation: Active cryogenic shielding.*
+- Hardware coherence remains a risk.
+- Regulatory standards remain uncertain.
 
 # Strategic Recommendations
-1. Deploy hybrid quantum-classical algorithms.
+- Deploy hybrid quantum-classical algorithms.
 
 # Verified Source Ledger
 1. IEEE Quantum Survey 2026 (https://ieee.org/quantum).
 2. ACM Computing Metrics (https://acm.org/metrics).
 """
 
-def test_telemetry_benchmark_constant():
+
+def test_telemetry_reports_execution_measurements():
     tracker = TelemetryTracker()
-    assert tracker.BENCHMARK_CONFIDENCE == 85.0
+    tracker.add_tokens(120)
     payload = tracker.to_dict()
-    assert payload["benchmark_confidence"] == 85.0
 
-def test_reviewer_rejection_stays_below_benchmark():
+    assert payload["estimated_tokens"] == 120
+    assert payload["elapsed_seconds"] >= 0
+    assert "estimated_cost_usd" not in payload
+    assert "research_confidence" not in payload
+    assert "verification_precision" not in payload
+    assert "benchmark_confidence" not in payload
+
+
+def test_research_counts_extracted_references_without_claiming_verification():
+    tracker = TelemetryTracker()
+    tracker.update_from_research(SAMPLE_RESEARCH_NOTES)
+
+    payload = tracker.to_dict()
+
+    assert tracker.research_sources_count == 3
+    assert payload["research_reference_count"] == 3
+    assert payload["quantitative_indicators_count"] >= 3
+    assert "verified_sources_count" not in payload
+
+
+def test_draft_counts_ledger_entries_and_risk_items():
+    tracker = TelemetryTracker()
+    tracker.update_from_draft(SAMPLE_DRAFT_MD, iteration=1)
+
+    payload = tracker.to_dict()
+
+    assert payload["reference_entries_count"] == 2
+    assert payload["risk_items_count"] == 2
+    assert payload["quantitative_indicators_count"] >= 2
+
+
+def test_audit_rejection_is_recorded_without_confidence_score():
+    tracker = TelemetryTracker()
+    tracker.update_from_audit(
+        {
+            "passed": False,
+            "audit_dimension": "Reference Ledger Completeness",
+            "failed_line": "Reference entries are missing from the ledger.",
+            "remediation_note": "List the missing reference entries.",
+        },
+        iteration=1,
+    )
+
+    event = tracker.to_dict()["trajectory_points"][-1]
+
+    assert event["agent"] == "Reviewer"
+    assert event["status"] == "rejected"
+    assert event["isRejection"] is True
+    assert "Reference Ledger Completeness" in event["description"]
+    assert "confidence" not in event
+
+
+def test_audit_pass_is_recorded_as_rule_based_pass():
+    tracker = TelemetryTracker()
+    tracker.update_from_audit(
+        {"passed": True},
+        iteration=2,
+        max_iterations=2,
+    )
+
+    event = tracker.to_dict()["trajectory_points"][-1]
+
+    assert event["agent"] == "Reviewer"
+    assert event["status"] == "passed"
+    assert event["isPassed"] is True
+    assert "rule-based audit checks passed" in event["description"]
+    assert "independent factual verification" in event["description"]
+    assert "confidence" not in event
+
+
+def test_trajectory_records_rejection_then_pass():
     tracker = TelemetryTracker(max_iterations=2)
-    tracker.update_from_research(SAMPLE_RESEARCH_NOTES)
-    tracker.update_from_draft(SAMPLE_DRAFT_MD, iteration=1)
 
-    # Rejection on Iteration 1
-    critique_iter1 = {
-        "passed": False,
-        "audit_dimension": "Metric Attribution",
-        "failed_line": "Uncited statistic detected: '280%'",
-        "remediation_note": "Specify primary benchmark source for 280% figure."
-    }
-    tracker.update_from_audit(critique_iter1, iteration=1)
+    tracker.update_from_audit(
+        {"passed": False, "audit_dimension": "Structure"},
+        iteration=1,
+    )
+    tracker.update_from_audit(
+        {"passed": True},
+        iteration=2,
+    )
 
-    data = tracker.to_dict()
-    assert data["research_confidence"] < 85.0
-    assert data["verification_precision"] < 85.0
-    assert tracker.trajectory_points[-1]["confidence"] < 85.0
-    assert tracker.trajectory_points[-1]["isRejection"] is True
+    events = tracker.to_dict()["trajectory_points"]
 
-    # Rejection on Iteration 2 (Max iteration reached)
-    critique_iter2 = {
-        "passed": False,
-        "audit_dimension": "Structural Compliance",
-        "failed_line": "Missing mandatory headings: Risks & Regulations",
-        "remediation_note": "Ensure section exists."
-    }
-    tracker.update_from_audit(critique_iter2, iteration=2)
-
-    data2 = tracker.to_dict()
-    assert data2["research_confidence"] < 85.0
-    assert data2["verification_precision"] < 85.0
-    assert "below 85.0% benchmark" in tracker.trajectory_points[-1]["description"]
-
-def test_reviewer_pass_gives_high_confidence_at_iteration_1():
-    tracker = TelemetryTracker(max_iterations=2)
-    tracker.update_from_research(SAMPLE_RESEARCH_NOTES)
-    tracker.update_from_draft(SAMPLE_DRAFT_MD, iteration=1)
-
-    pass_result = {
-        "passed": True,
-        "audit_dimension": None,
-        "failed_line": None,
-        "remediation_note": None
-    }
-    tracker.update_from_audit(pass_result, iteration=1)
-
-    data = tracker.to_dict()
-    assert data["research_confidence"] >= 85.0
-    assert data["verification_precision"] >= 85.0
-    assert tracker.trajectory_points[-1]["isPassed"] is True
-    assert tracker.trajectory_points[-1]["confidence"] >= 85.0
-    assert "Exceeded 85.0% benchmark" in tracker.trajectory_points[-1]["description"]
-
-def test_reviewer_pass_gives_high_confidence_at_later_iterations():
-    tracker = TelemetryTracker(max_iterations=4)
-    tracker.update_from_research(SAMPLE_RESEARCH_NOTES)
-
-    # Iteration 1 fails
-    tracker.update_from_draft(SAMPLE_DRAFT_MD, iteration=1)
-    tracker.update_from_audit({"passed": False, "audit_dimension": "Metric Attribution"}, iteration=1)
-    assert tracker.to_dict()["research_confidence"] < 85.0
-
-    # Iteration 2 fails
-    tracker.update_from_draft(SAMPLE_DRAFT_MD, iteration=2)
-    tracker.update_from_audit({"passed": False, "audit_dimension": "Uncertainty Handling"}, iteration=2)
-    assert tracker.to_dict()["research_confidence"] < 85.0
-
-    # Iteration 3 passes
-    tracker.update_from_draft(SAMPLE_DRAFT_MD, iteration=3)
-    tracker.update_from_audit({"passed": True, "audit_dimension": None}, iteration=3)
-
-    data = tracker.to_dict()
-    # High pass score must be awarded regardless of which iteration it passed
-    assert data["research_confidence"] >= 85.0
-    assert data["verification_precision"] >= 85.0
-    assert tracker.trajectory_points[-1]["isPassed"] is True
-    assert tracker.trajectory_points[-1]["confidence"] >= 85.0
-
-def test_confidence_is_calculated_dynamically_from_content():
-    tracker_deep = TelemetryTracker()
-    tracker_deep.update_from_research(SAMPLE_RESEARCH_NOTES)
-    tracker_deep.update_from_draft(SAMPLE_DRAFT_MD, iteration=1)
-    tracker_deep.update_from_audit({"passed": True}, iteration=1)
-
-    # Minimal notes with sparse sources
-    sparse_notes = "# Notes\nBrief overview."
-    sparse_draft = "# Executive Summary\nBrief.\n# Market Context\n# Key Competitors & Metrics\n# Risks & Regulations\n# Strategic Recommendations\n# Verified Source Ledger"
-    tracker_sparse = TelemetryTracker()
-    tracker_sparse.update_from_research(sparse_notes)
-    tracker_sparse.update_from_draft(sparse_draft, iteration=1)
-    tracker_sparse.update_from_audit({"passed": True}, iteration=1)
-
-    # Deep research with multiple sources and metrics must have higher realistic confidence than sparse
-    assert tracker_deep.research_confidence > tracker_sparse.research_confidence
-    assert tracker_deep.verification_precision > tracker_sparse.verification_precision
+    assert len(events) == 2
+    assert events[0]["status"] == "rejected"
+    assert events[1]["status"] == "passed"

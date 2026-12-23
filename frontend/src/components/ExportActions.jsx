@@ -5,7 +5,7 @@ import {
   exportDocx
 } from '../utils/fileExport';
 
-export function ExportActions({ markdownContent, topic, agentStatus }) {
+export function ExportActions({ markdownContent, topic, agentStatus, isDemoMode = false }) {
   const [copied, setCopied] = useState(false);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const [isGeneratingDocx, setIsGeneratingDocx] = useState(false);
@@ -22,7 +22,7 @@ export function ExportActions({ markdownContent, topic, agentStatus }) {
   const handleDownloadPdf = async () => {
     try {
       setIsGeneratingPdf(true);
-      await exportPdf(markdownContent, topic, { isAudited: agentStatus === 'passed' });
+      await exportPdf(markdownContent, topic, { isAudited: agentStatus === 'passed', isDemoMode });
     } catch (err) {
       console.error('PDF export failed:', err);
       setToast({ type: 'error', message: 'Failed to generate PDF document. Please try again.' });
@@ -35,7 +35,7 @@ export function ExportActions({ markdownContent, topic, agentStatus }) {
   const handleDownloadDocx = async () => {
     try {
       setIsGeneratingDocx(true);
-      await exportDocx(markdownContent, topic, { isAudited: agentStatus === 'passed' });
+      await exportDocx(markdownContent, topic, { isAudited: agentStatus === 'passed', isDemoMode });
     } catch (err) {
       console.error('DOCX export failed:', err);
       setToast({ type: 'error', message: 'Failed to generate DOCX document. Please try again.' });

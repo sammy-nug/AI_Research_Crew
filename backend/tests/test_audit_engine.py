@@ -85,8 +85,8 @@ def test_rejection_artifact_logging():
     files = os.listdir(rejection_dir)
     assert len(files) > 0
 
-def test_verified_source_ledger_completeness_failure():
-    """Test that Reviewer rejects drafts where Verified Source Ledger does not list all verified sources."""
+def test_reference_ledger_completeness_failure():
+    """Test that Reviewer rejects drafts when extracted references are missing from the ledger."""
     research_notes = """# Research Notes
 - Source: IEEE Report 2026 (https://ieee.org/report)
 - Source: ACM Benchmark 2026 (https://acm.org/bench)
@@ -112,8 +112,8 @@ Recommendations.
 """
     result = audit_engine.audit_draft(draft_missing_sources, research_notes, iteration=2, expected_sources_count=3)
     assert result["passed"] is False
-    assert result["audit_dimension"] == "Verified Source Ledger"
-    assert "3 verified source(s) are required" in result["failed_line"]
+    assert result["audit_dimension"] == "Reference Ledger Completeness"
+    assert "3 reference entry/entries are required" in result["failed_line"]
 
     draft_complete_sources = draft_missing_sources + "2. **[Ref 2]** ACM Benchmark 2026.\n3. **[Ref 3]** NIST Standard 2026.\n"
     result_pass = audit_engine.audit_draft(draft_complete_sources, research_notes, iteration=2, expected_sources_count=3)

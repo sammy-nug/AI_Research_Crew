@@ -63,6 +63,7 @@ export function App() {
             maxIterations={maxIterations}
             telemetry={telemetry}
             logs={logs}
+            isDemoMode={isDemoMode}
           />
         )}
 
@@ -77,7 +78,7 @@ export function App() {
             />
 
             {/* Visual Centerpiece: Evidence Confidence Trajectory Graph */}
-            <EvidenceConfidenceGraph telemetry={telemetry} />
+            <EvidenceConfidenceGraph logs={logs} isDemoMode={isDemoMode} />
 
             {/* Split-Pane Core Presentation Layout */}
             <div className="flex flex-col lg:flex-row items-start w-full overflow-hidden">
@@ -99,6 +100,7 @@ export function App() {
                     telemetry={telemetry}
                     logs={logs}
                     rejections={rejections}
+                    isDemoMode={isDemoMode}
                   />
 
                   {/* Audit Diff Display if rejections occurred */}
@@ -123,6 +125,7 @@ export function App() {
                   markdownContent={markdownContent}
                   topic={topic}
                   agentStatus={agentStatus}
+                  isDemoMode={isDemoMode}
                   isTelemetryOpen={isTelemetryOpen}
                   onToggleTelemetry={() => setIsTelemetryOpen((prev) => !prev)}
                 />
@@ -152,11 +155,11 @@ export function App() {
           <span className="font-sans text-emerald-400 font-normal">Deterministic Multi-Agent Research Platform</span>
         </div>
         <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5 sm:gap-4 text-xs text-neutral-400">
-          <span><strong className="font-mono text-neutral-300 font-medium">Researcher:</strong> <span className="font-sans">Live Retrieval</span></span>
+          <span><strong className="font-mono text-neutral-300 font-medium">Researcher:</strong> <span className="font-sans">Research Notes</span></span>
           <span className="hidden sm:inline">&bull;</span>
           <span><strong className="font-mono text-neutral-300 font-medium">Writer:</strong> <span className="font-sans">Structured Synthesis</span></span>
           <span className="hidden sm:inline">&bull;</span>
-          <span><strong className="font-mono text-emerald-400 font-semibold">Reviewer:</strong> <span className="font-sans text-emerald-400 font-medium">&ldquo;The Teeth&rdquo; Audit</span></span>
+          <span><strong className="font-mono text-emerald-400 font-semibold">Reviewer:</strong> <span className="font-sans text-emerald-400 font-medium">Rule-Based Audit</span></span>
         </div>
       </footer>
     </div>

@@ -1,7 +1,7 @@
 # Project 4: The Research Crew
 
 > **Autonomous Multi-Agent Research & Synthesis Engine**  
-> *A collaborative engineering architecture featuring deterministic audit loops, OpenRouter free model routing, real-time SSE streaming, and client-side Markdown file generation.*
+> *A solo-developed multi-agent AI research system featuring deterministic audit loops, OpenRouter free model routing, real-time SSE streaming, and client-side Markdown file generation.*
 
 ---
 
@@ -41,20 +41,39 @@ flowchart TD
 ```
 
 1. **Agent 1: The Researcher**  
-   Receives the briefing prompt, queries live web sources, aggregates facts, extracts quantitative metrics, and explicitly tags uncertain or ambiguous data points with `[UNCERTAIN: reason]` tags.
+   Receives the briefing topic and generates structured research notes through an OpenRouter language model. Extracts available quantitative information and reference details, and tags uncertain or ambiguous claims with `[UNCERTAIN: reason]`. The current implementation does not perform direct live web retrieval or independently verify sources.
 2. **Agent 2: The Writer**  
    Ingests structured research notes and drafts an executive brief adhering to rigid structural heading conventions. Incorporates line-item remediation notes when handling a rejected draft.
 3. **Agent 3: The Reviewer ("The Teeth")**  
-   Acts as the gatekeeper. Directly cross-references every factual assertion in the draft against the research notes. Performs deterministic validation across 4 dimensions (Claim Verification, Metric Attribution, Structural Compliance, Uncertainty Handling) and issues rejection notices when checks fail.
+   Acts as the quality gatekeeper. Performs deterministic checks for structural compliance, uncertainty handling, and reference-ledger completeness. These checks do not independently verify source authenticity or factual accuracy.
 
 ---
 
-## 👥 Team Role Bifurcation
+## 👨‍💻 Solo Development & Implementation Responsibilities
 
-| Role | Key Deliverables & Responsibilities |
-| :--- | :--- |
-| **Backend / Agentic Engineer** | • FastAPI REST endpoints & SSE streaming<br>• OpenRouter API client with free model fallback & token tracking<br>• Agent prompt engineering (Researcher, Writer, Reviewer)<br>• Deterministic Reviewer audit engine & max 2 revision boundary<br>• Telemetry, latency/cost tracking & rejection diff disk logging |
-| **Frontend / Interface Engineer** | • Sleek monochrome high-contrast split-pane React UI<br>• Real-time SSE stream consumer (agent state, thought logs, timers)<br>• Reviewer audit & rejection diff viewer<br>• Client-side Blob file downloader (`.md` / `.txt`)<br>• Emergency offline mode for demo presentation caching |
+The Research Crew was independently designed and developed by **Samuel Emmanuel**. I handled the complete implementation, covering both backend engineering and frontend development, as well as the integration of the multi-agent workflow.
+
+The implementation spans two major engineering areas:
+
+### Backend & Agentic Engineering
+- FastAPI REST endpoints and Server-Sent Events (SSE) streaming.
+- OpenRouter API integration, model routing and fallback handling.
+- Prompt engineering and implementation of the Researcher, Writer and Reviewer agents.
+- Deterministic Reviewer audit engine and bounded revision logic.
+- Execution telemetry, latency tracking and rejection artifact logging.
+
+### Frontend & Interface Engineering
+- Responsive React interface built with Vite and Tailwind CSS.
+- Real-time SSE event consumption and agent status visualization.
+- Reviewer audit logs and rejection-diff presentation.
+- Client-side Markdown and plain-text document downloads.
+- Offline demonstration fallback interface.
+
+### Integration & Architecture
+
+I also handled the integration between the frontend and backend, including API communication, event contracts, agent state management and final briefing delivery.
+
+This solo project demonstrates my experience building and integrating a complete full-stack, multi-agent AI application.
 
 ---
 
@@ -63,7 +82,7 @@ flowchart TD
 ```
 research-crew/
 ├── README.md                      # Primary project overview and quickstart guide
-├── AGENTIC_WORKFLOW_GUIDE.md       # Detailed role division, agentic workflow & collaboration blueprint
+├── AGENTIC_WORKFLOW_GUIDE.md       # Technical architecture, agentic workflow & implementation guide
 ├── backend/                       # FastAPI Server & Agentic Engine
 │   ├── app/
 │   │   ├── main.py                # FastAPI app entry point & SSE streaming endpoints

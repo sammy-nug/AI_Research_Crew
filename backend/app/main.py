@@ -144,7 +144,7 @@ async def stream_briefing(topic: str = Query(..., description="Briefing topic pr
                     "data": json.dumps({
                         "agent": "Reviewer",
                         "status": "in_progress",
-                        "status_message": f"Cross-referencing draft assertions against research notes (Iteration {iteration})...",
+                        "status_message": f"Running rule-based review checks (Iteration {iteration})...",
                         "iteration": iteration,
                         "max_iterations": max_iterations,
                         "telemetry": telemetry.to_dict(),
@@ -187,7 +187,7 @@ async def stream_briefing(topic: str = Query(..., description="Briefing topic pr
                         "data": json.dumps({
                             "agent": "Reviewer",
                             "status": "passed",
-                            "status_message": f"Audit PASSED on Iteration {iteration}: All 6 sections verified. Zero phantom claims.",
+                            "status_message": f"Configured rule-based audit checks passed on Iteration {iteration}. Factual claims have not been independently verified.",
                             "iteration": iteration,
                             "max_iterations": max_iterations,
                             "telemetry": telemetry.to_dict(),
@@ -208,7 +208,6 @@ async def stream_briefing(topic: str = Query(..., description="Briefing topic pr
                     "iteration_count": min(iteration, max_iterations),
                     "total_elapsed_seconds": final_telemetry["elapsed_seconds"],
                     "total_tokens": final_telemetry["estimated_tokens"],
-                    "total_cost_usd": final_telemetry["estimated_cost_usd"],
                     "telemetry": final_telemetry,
                     "markdown_content": draft_markdown
                 })
